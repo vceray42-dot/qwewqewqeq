@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>XANNY SERVICES</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: radial-gradient(circle at center, #1a1a1a, #000);
+      overflow: hidden;
+      color: white;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .bg-anim {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(20px);
+      animation: float 10s infinite alternate ease-in-out;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(-20px); }
+      100% { transform: translateY(20px); }
+    }
+
+    #sidebar {
+      backdrop-filter: blur(15px);
+      background: rgba(255,255,255,0.08);
+      transition: 0.3s ease;
+      transform: translateX(-260px);
+    }
+
+    /* LOGIN FORM STYLES */
+    #loginScreen { display: flex; }
+    .login-box {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 15px;
+      padding: 2rem;
+      width: 300px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    .login-box input {
+      width: 100%;
+      padding: 0.5rem 1rem;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+    .login-box button {
+      width: 100%;
+      padding: 0.5rem;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .login-box button:hover { opacity: 0.9; }
+    .login-box p { font-size: 0.9rem; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="bg-anim"></div>
+
+  <!-- LOGIN EKRANI -->
+  <div id="loginScreen" class="fixed inset-0 flex items-center justify-center bg-black/60 z-50">
+    <div class="login-box">
+      <h1 class="text-xl font-bold mb-4">Login Form</h1>
+      <input id="keyInput" type="text" placeholder="Enter Key (/fransa)" />
+      <button onclick="checkKey()">Login</button>
+      <p id="error" class="text-red-400 mt-3 hidden">Yanlış key 😭</p>
+    </div>
+  </div>
+
+  <!-- SOL MENÜ -->
+  <aside id="sidebar" class="fixed top-0 left-0 h-full w-64 p-6 flex flex-col gap-3">
+    <button onclick="toggleMenu()" class="self-end mb-6 px-3 py-1 bg-white/20 rounded-lg">Kapat</button>
+
+    <a href="https://web.telegram.org/k/#@EbrarSorgubot" class="w-full p-3 bg-white/10 rounded-xl text-center">PANEL</a>
+    <a href="https://github.com/htr-tech/zphisher.git" class="w-full p-3 bg-white/10 rounded-xl text-center">ZPHİSHER (PHİSHİNG TOOL)</a>
+    <a href="https://free.zirveexec.com/" class="w-full p-3 bg-white/10 rounded-xl text-center">SİTE LOG ÇEKME </a>
+    <a href="https://github.com/Casper2CR/Casper.git" class="w-full p-3 bg-white/10 rounded-xl text-center">DDOS TOOL</a>
+    <a href="https://checker.top/" class="w-full p-3 bg-white/10 rounded-xl text-center">CC CHECKER</a>
+    <a href="https://discord.gg/JKbXWPnH9W" class="w-full p-3 bg-white/10 rounded-xl text-center">DAHA FAZLASI İÇİN DİSCORD SUNUCUMUZ</a>
+    <a href="https://dosya.co/f03smouvnjed/xanny_sms_bomber.rar.html
+" class="w-full p-3 bg-red-500/40 rounded-xl text-center">XANNY SMS BOMBER </a>
+    <a href="https://www.instagram.com/xannyv1/" class="w-full p-3 bg-white/10 rounded-xl text-center" download>İNSTAGRAM HESABIM</a>
+  </aside>
+
+  <button onclick="toggleMenu()" class="fixed top-4 left-4 z-40 p-3 bg-white/20 rounded-xl backdrop-blur-xl">Menü</button>
+
+  <div class="flex flex-col items-center justify-center h-screen text-center px-4">
+    <h1 class="text-3xl font-bold mb-4">XANNY SERVİSLERİNE HOŞ GELDİNİZ EN İYİ HİZMETLERİ SUNMAYA ÇALIŞICAZ</h1>
+    <p class="text-lg opacity-80">Menüden tüm hizmetlere ulaşabilirsiniz dostlar</p>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const bar = document.getElementById('sidebar');
+      bar.style.transform = bar.style.transform === 'translateX(0px)' ? 'translateX(-260px)' : 'translateX(0px)';
+    }
+
+    function checkKey() {
+      const key = document.getElementById('keyInput').value.trim();
+      if(key === '/fransa') {
+        document.getElementById('loginScreen').style.display = 'none';
+      } else {
+        document.getElementById('error').classList.remove('hidden');
+      }
+    }
+  </script>
+</body>
+</html>
